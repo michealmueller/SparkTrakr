@@ -1,0 +1,75 @@
+{
+  "expo": {
+    "name": "SparkTrakr",
+    "slug": "SparkTrakr",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/sparktrakr/monogram-hq.png",
+    "scheme": "myapp",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.mmueller.SparkTrakr"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/sparktrakr/monogram-hq.png",
+        "backgroundColor": "#ffffff"
+      },
+      "package": "com.mmueller.SparkTrakr"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/images/sparktrakr/monogram-hq.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/sparktrakr/monogram-hq.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#ffffff"
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "useFrameworks": "static"
+          },
+          "android": {
+            "extraProguardRules": "-keep class com.google.android.gms.internal.consent_sdk.** { *; }"
+          }
+        }
+      ],
+      [
+        "react-native-google-mobile-ads",
+        {
+          "androidAppId": "ca-app-pub-9420472281138527/2746924162",
+          "iosAppId": "ca-app-pub-9420472281138527/2746924162",
+          "delayAppMeasurementInit": true,
+          "usageTrackingUsageDescription": "This identifier will be used to deliver personalized ads to you."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "description": "An app to track your vehicle mileage while sparking.",
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "extra": {
+      "router": {
+        "origin": false
+      },
+      "eas": {
+        "projectId": "6bff43f3-9e2e-4884-a613-d7b4275b0fef"
+      }
+    }
+  }
+}
