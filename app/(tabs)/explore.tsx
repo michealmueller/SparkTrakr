@@ -1,5 +1,6 @@
-import { StyleSheet, Image, FlatList } from 'react-native';
+import { StyleSheet, Image } from 'react-native';
 import React from 'react';
+import { DataTable } from 'react-native-paper';
 
 import { ThemedText } from '@/components/ThemedText';
 import { ThemedView } from '@/components/ThemedView';
@@ -11,14 +12,31 @@ export default function TabTwoScreen() {
   const colorLogo = require('@/assets/images/sparktrakr/logo-color_nopadding.png');
   const milages = useMilageStore((state) => state.milages);
   const vehicles = useVehicleStore((state) => state.vehicles);
-  
-  const renderMilageItem = ({ item }) => (
-    <ThemedView style={styles.milageItem}>
-      <ThemedText>{`Date: ${item.date}`}</ThemedText>
-      <ThemedText>{`Distance: ${item.distance}`}</ThemedText>
-      <ThemedText>{`Vehicle Name: ${vehicles.getVehicleById(item.vehicleId).name}`}</ThemedText>
-    </ThemedView>
-  );
+
+  const renderMilageRow = (milage) => {
+    const vehicle = vehicles.find(vehicle => vehicle.id === milage.vehicleId);
+    return (
+      <DataTable.Row key={milage.id}>
+        <DataTable.Cell>{milage.date}</DataTable.Cell>
+        <DataTable.Cell>{milage.startMilage}</DataTable.Cell>
+        <DataTable.Cell>{milage.endMilage}</DataTable.Cell>
+        <DataTable.Cell>{milage.endMilage - milage.startMilage}</DataTable.Cell>
+        <DataTable.Cell>{milage.fuelEfficiency}</DataTable.Cell>
+        <DataTable.Cell>{vehicle ? vehicle.name : 'Unknown'}</DataTable.Cell>
+      </DataTable.Row>
+    );
+  };
+
+  const renderVehicleRow = (vehicle) => {
+    return (
+      <DataTable.Row key={vehicle.id}>
+        <DataTable.Cell>{vehicle.name}</DataTable.Cell>
+        <DataTable.Cell>{vehicle.mileage}</DataTable.Cell>
+        <DataTable.Cell>{vehicle.year ?? 'N/A'}</DataTable.Cell>
+        <DataTable.Cell>{vehicle.fuelType ?? 'N/A'}</DataTable.Cell>
+      </DataTable.Row>
+    );
+  };
 
   return (
     <ParallaxScrollView
@@ -32,22 +50,38 @@ export default function TabTwoScreen() {
       }>
       <ThemedView style={styles.containerTop}>
         <ThemedText type="defaultSemiBold">Milages</ThemedText>
-        {milages.milages.map((milage) => (
-          renderMilageItem({ item: milage })
-        ))}
+        {milages.length === 0 ? (
+          <ThemedText>No milages found</ThemedText>
+        ) : (
+          <DataTable>
+            <DataTable.Header>
+              <DataTable.Title>Date</DataTable.Title>
+              <DataTable.Title>Start Milage</DataTable.Title>
+              <DataTable.Title>End Milage</DataTable.Title>
+              <DataTable.Title>Distance</DataTable.Title>
+              <DataTable.Title>Fuel Efficiency</DataTable.Title>
+              <DataTable.Title>Vehicle Name</DataTable.Title>
+            </DataTable.Header>
+            {milages.map(renderMilageRow)}
+          </DataTable>
+        )}
       </ThemedView>
       
       <ThemedView style={styles.containerBot}>
         <ThemedText type="defaultSemiBold">Vehicles</ThemedText>
-        <ThemedView>
-          {vehicles.vehicles.map((vehicle) => (
-            <ThemedText key={vehicle.id}>{vehicle.name}</ThemedText>
-          ))}
-        </ThemedView>
-      </ThemedView>
-
-      <ThemedView style={styles.footer}>
-        <ThemedText style={styles.footerText}>This app includes example code to help you get started.</ThemedText>
+        {vehicles.length === 0 ? (
+          <ThemedText>No vehicles found</ThemedText>
+        ) : (
+          <DataTable>
+            <DataTable.Header>
+              <DataTable.Title>Name</DataTable.Title>
+              <DataTable.Title>Mileage</DataTable.Title>
+              <DataTable.Title>Year</DataTable.Title>
+              <DataTable.Title>Fuel Type</DataTable.Title>
+            </DataTable.Header>
+            {vehicles.map(renderVehicleRow)}
+          </DataTable>
+        )}
       </ThemedView>
     </ParallaxScrollView>
   );
@@ -69,11 +103,6 @@ const styles = StyleSheet.create({
     width: 275,
     height: 275,
     alignSelf: 'center',
-  },
-  milageItem: {
-    padding: 10,
-    borderBottomWidth: 1,
-    borderBottomColor: '#ccc',
   },
   footer: {
     padding: 20,

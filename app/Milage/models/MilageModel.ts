@@ -1,7 +1,8 @@
-interface MilageModel {
+declare interface MilageModel {
   id: number;
   date: string;
-  distance: number;
+  startMilage: number;
+  endMilage: number;
   vehicleId: number;
   fuelEfficiency?: number;
 }

@@ -1,56 +1,26 @@
 import React from 'react';
 import { View, Text, Button, StyleSheet } from 'react-native';
 import MilageModel from './models/MilageModel';
-import Milage from './Milage';
+import Milage from './Milages';
 import { ThemedText } from '@/components/ThemedText';
 import { ThemedView } from '@/components/ThemedView';
+import BannerAdComponent from '@/components/ui/BannerAdComponent';
+//import mobileAds from 'react-native-google-mobile-ads';
 
 export default function MilageScreen() {
     const milages: MilageModel[] = Milage.getAllMilages();
 
-    const handleAddMilage = () => {
-        console.log('Add Milage clicked');
-    };
-
-    const handleViewMilage = () => {
-        console.log('View Milage clicked');
-    };
-
-    const handleEditMilage = () => {
-        console.log('Edit Milage clicked');
-    };
-
-    const handleDeleteMilage = () => {
-        console.log('Delete Milage clicked');
-    };
-
-    const getMobileAds = () => {
-      mobileAds()
-      .initialize()
-      .then(adapterStatuses => {
-        console.log('Mobile Ads initialized');
-      })
-      .catch(error => {
-        console.error('Failed to initialize Mobile Ads:', error);
-        alert('Failed to initialize Mobile Ads');
-      });
-    };
-
-    React.useEffect(() => {
-        getMobileAds();
-    }, []);
-
-    return (
-      <ThemedView style={styles.container}>
-          <ThemedView style={styles.container}>
-            <ThemedText style={styles.title}>Milage Screen</ThemedText>
-            <ThemedText style={styles.subtitle}>Welcome to the Milage Tracker!</ThemedText>
-          </ThemedView>
-          <ThemedView style={styles.buttonContainer}>
-            <ThemedText>============= AD Space ===============</ThemedText>
-          </ThemedView>
-      </ThemedView>
-    );
+  return (
+  <ThemedView style={styles.container}>
+    <ThemedView style={styles.container}>
+      <ThemedText style={styles.title}>Milage Screen</ThemedText>
+      <ThemedText style={styles.subtitle}>Welcome to the Milage Tracker!</ThemedText>
+    </ThemedView>
+    <View>
+      <BannerAdComponent />
+    </View>
+  </ThemedView>
+  );
 }
 
 const styles = StyleSheet.create({

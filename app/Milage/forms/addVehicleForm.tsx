@@ -12,7 +12,10 @@ interface FormData {
 
 const AddVehicleForm: React.FC = () => {
   const { control, handleSubmit, formState: { errors } } = useForm<FormData>();
-  const addVehicle = useVehicleStore((state) => state.addVehicle);
+  const { vehicles, addVehicle } = useVehicleStore((state) => ({
+    vehicles: [],
+    addVehicle: state.addVehicle,
+  }));
 
   const onSubmit = (data: FormData) => {
     console.log(data);
