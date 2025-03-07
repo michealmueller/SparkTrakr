@@ -1,10 +1,11 @@
-declare interface MilageModel {
+import React from 'react';
+
+interface MilageModel {
   id: number;
   date: string;
+  distance: number;
+  vehicleId?: number;
   startMilage: number;
   endMilage: number;
-  vehicleId: number;
-  fuelEfficiency?: number;
 }
-
 export default MilageModel;

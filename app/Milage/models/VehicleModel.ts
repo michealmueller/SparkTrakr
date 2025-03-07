@@ -1,4 +1,4 @@
-declare interface VehicleModel {
+interface VehicleModel {
   id: number;
   name: string;
   mileage: number;

@@ -1,17 +1,19 @@
-import MilageModel from './models/MilageModel';
+import Milages from './models/MilageModel';
 import useMilageStore from './store/MilageStore';
 
+import ToastManager, { Toast } from "toastify-react-native"
 /**
  * Class representing a mileage entry.
  */
-class Milage implements MilageModel {
+export default class Milage implements Milages {
   id: number;
   date: string;
   distance: number;
-  vehicleId: number;
+  vehicleId?: number;
   startMilage: number;
   endMilage: number;
 
+  //private static milages = useMilageStore.getState().milages;
   /**
    * Creates a new mileage entry.
    * @param id - The ID of the mileage entry.
@@ -21,22 +23,21 @@ class Milage implements MilageModel {
    * @param startMilage - The starting mileage.
    * @param endMilage - The ending mileage.
    */
-  constructor(id: number, date: string, distance: number, vehicleId: number, startMilage: number, endMilage: number) {
+  constructor(id: number, date: string, distance: number, startMilage: number, endMilage: number) {
     this.id = id;
     this.date = date;
     this.distance = distance;
-    this.vehicleId = vehicleId;
     this.startMilage = startMilage;
     this.endMilage = endMilage;
+    console.log("Milage constructor called with id:", id, "date:", date, "distance:", distance, "startMilage:", startMilage, "endMilage:", endMilage);
   }
 
   /**
    * Retrieves all mileage entries from the store.
    * @returns An array of mileage entries.
    */
-  static getAllMilages(): MilageModel[] {
-    const { milages } = useMilageStore.getState();
-    return milages;
+  static getAllMilages(): Milages[] {
+    return this.milages;
   }
 
   /**
@@ -44,27 +45,35 @@ class Milage implements MilageModel {
    * @param id - The ID of the mileage entry to retrieve.
    * @returns The mileage entry with the specified ID, or undefined if not found.
    */
-  static getMilageById(id: number): MilageModel | undefined {
-    const { milages } = useMilageStore.getState();
-    return milages.find((milage: MilageModel) => milage.id === id);
+  static getMilageById(id: number): Milages | undefined {
+    return this.milages.find((milage: Milages) => milage.id === id);
   }
 
   /**
    * Adds a new mileage entry to the store.
    * @param milage - The mileage entry to add.
    */
-  static addMilage(milage: MilageModel): void {
-    const { addMilage } = useMilageStore.getState();
-    addMilage(milage);
+  static addMilage(milage: Milages): void {
+    try {
+      Milage.milages.push(milage);
+      ToastManager.success("Mileage entry added successfully!");
+    } catch (error) {
+      ToastManager.error("Error adding mileage entry: " + (error as any).message);
+    }
   }
 
   /**
    * Updates an existing mileage entry in the store.
    * @param updatedMilage - The updated mileage entry.
    */
-  static updateMilage(updatedMilage: MilageModel): void {
-    const { updateMilage } = useMilageStore.getState();
-    updateMilage(updatedMilage);
+  static updateMilage(updatedMilage: Milages): void {
+    try {
+      const { updateMilage } = useMilageStore.getState();
+      updateMilage(updatedMilage);
+      ToastManager.success("Mileage entry updated successfully!");
+    } catch (error) {
+      ToastManager.error("Error updating mileage entry: " + (error as any).message);
+    }
   }
 
   /**
@@ -72,16 +81,26 @@ class Milage implements MilageModel {
    * @param id - The ID of the mileage entry to remove.
    */
   static removeMilage(id: number): void {
-    const { removeMilage } = useMilageStore.getState();
-    removeMilage(id);
+    try {
+      const { removeMilage } = useMilageStore.getState();
+      removeMilage(id);
+      ToastManager.success("Mileage entry removed successfully!");
+    } catch (error) {
+      ToastManager.error("Error removing mileage entry: " + (error as any).message);
+    }
   }
 
   /**
    * Clears all mileage entries from the store.
    */
   static clearMilages(): void {
-    const { clearMilages } = useMilageStore.getState();
-    clearMilages();
+    try {
+      const { clearMilages } = useMilageStore.getState();
+      clearMilages();
+      ToastManager.success("All mileage entries cleared successfully!");
+    } catch (error) {
+      ToastManager.error("Error clearing mileage entries: " + (error as any).message);
+    }
   }
 
   /**
@@ -100,6 +119,16 @@ class Milage implements MilageModel {
     const { milages } = useMilageStore.getState();
     return milages.length;
   }
-}
 
-export default Milage;
+  /**
+   * Gets the average distance of all mileage entries.
+   * @returns The average distance, or 0 if there are no mileage entries.
+   */
+  static getAverageDistance(): number {
+    const { milages } = useMilageStore.getState();
+    if (milages.length === 0) return 0;
+
+    const totalDistance = milages.reduce((acc, milage) => acc + milage.distance, 0);
+    return totalDistance / milages.length;
+  }
+}

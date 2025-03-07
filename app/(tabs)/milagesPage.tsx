@@ -1,39 +1,32 @@
 import { StyleSheet, Image } from 'react-native';
-import React from 'react';
+import React, { useEffect } from 'react';
 import { DataTable } from 'react-native-paper';
 
 import { ThemedText } from '@/components/ThemedText';
 import { ThemedView } from '@/components/ThemedView';
 import ParallaxScrollView from '@/components/ParallaxScrollView';
+
 import useMilageStore from '@/app/Milage/store/MilageStore';
-import useVehicleStore from '@/app/Milage/store/VehicleStore';
+import Milage from '../Milage/Milages';
 
-export default function TabTwoScreen() {
+export default function MilagesPage() {
   const colorLogo = require('@/assets/images/sparktrakr/logo-color_nopadding.png');
-  const milages = useMilageStore((state) => state.milages);
-  const vehicles = useVehicleStore((state) => state.vehicles);
+  const milages = Milage.getAllMilages();
+  const count = Milage.countMilages();
+  console.log('Milages count:', count);
 
-  const renderMilageRow = (milage) => {
-    const vehicle = vehicles.find(vehicle => vehicle.id === milage.vehicleId);
+  useEffect(() => {
+    // Load milages or handle necessary updates
+    console.log('Loading milages...');
+  }, []);
+
+  const renderMilageRow = (milage: Milage) => {
     return (
       <DataTable.Row key={milage.id}>
         <DataTable.Cell>{milage.date}</DataTable.Cell>
         <DataTable.Cell>{milage.startMilage}</DataTable.Cell>
         <DataTable.Cell>{milage.endMilage}</DataTable.Cell>
         <DataTable.Cell>{milage.endMilage - milage.startMilage}</DataTable.Cell>
-        <DataTable.Cell>{milage.fuelEfficiency}</DataTable.Cell>
-        <DataTable.Cell>{vehicle ? vehicle.name : 'Unknown'}</DataTable.Cell>
-      </DataTable.Row>
-    );
-  };
-
-  const renderVehicleRow = (vehicle) => {
-    return (
-      <DataTable.Row key={vehicle.id}>
-        <DataTable.Cell>{vehicle.name}</DataTable.Cell>
-        <DataTable.Cell>{vehicle.mileage}</DataTable.Cell>
-        <DataTable.Cell>{vehicle.year ?? 'N/A'}</DataTable.Cell>
-        <DataTable.Cell>{vehicle.fuelType ?? 'N/A'}</DataTable.Cell>
       </DataTable.Row>
     );
   };
@@ -50,7 +43,7 @@ export default function TabTwoScreen() {
       }>
       <ThemedView style={styles.containerTop}>
         <ThemedText type="defaultSemiBold">Milages</ThemedText>
-        {milages.length === 0 ? (
+        {count === 0 ? (
           <ThemedText>No milages found</ThemedText>
         ) : (
           <DataTable>
@@ -59,8 +52,6 @@ export default function TabTwoScreen() {
               <DataTable.Title>Start Milage</DataTable.Title>
               <DataTable.Title>End Milage</DataTable.Title>
               <DataTable.Title>Distance</DataTable.Title>
-              <DataTable.Title>Fuel Efficiency</DataTable.Title>
-              <DataTable.Title>Vehicle Name</DataTable.Title>
             </DataTable.Header>
             {milages.map(renderMilageRow)}
           </DataTable>
@@ -68,20 +59,7 @@ export default function TabTwoScreen() {
       </ThemedView>
       
       <ThemedView style={styles.containerBot}>
-        <ThemedText type="defaultSemiBold">Vehicles</ThemedText>
-        {vehicles.length === 0 ? (
-          <ThemedText>No vehicles found</ThemedText>
-        ) : (
-          <DataTable>
-            <DataTable.Header>
-              <DataTable.Title>Name</DataTable.Title>
-              <DataTable.Title>Mileage</DataTable.Title>
-              <DataTable.Title>Year</DataTable.Title>
-              <DataTable.Title>Fuel Type</DataTable.Title>
-            </DataTable.Header>
-            {vehicles.map(renderVehicleRow)}
-          </DataTable>
-        )}
+        
       </ThemedView>
     </ParallaxScrollView>
   );

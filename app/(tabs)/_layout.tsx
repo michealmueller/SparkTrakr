@@ -7,9 +7,18 @@ import { IconSymbol } from '@/components/ui/IconSymbol';
 import TabBarBackground from '@/components/ui/TabBarBackground';
 import { Colors } from '@/constants/Colors';
 import { useColorScheme } from '@/hooks/useColorScheme';
+import ToastManager, { Toast } from 'toastify-react-native';
 
 export default function TabLayout() {
   const colorScheme = useColorScheme();
+
+  const showToast = () => {
+    Toast.success('Welcome to the app!');
+  };
+
+  React.useEffect(() => {
+    showToast();
+  }, []);
 
   return (
     <Tabs
@@ -34,9 +43,9 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name="milagesPage"
         options={{
-          title: 'Explore',
+          title: 'Milages',
           tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
         }}
       />

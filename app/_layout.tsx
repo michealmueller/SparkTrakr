@@ -14,7 +14,7 @@ import { Alert } from 'react-native';
 SplashScreen.preventAutoHideAsync();
 
 console.log('Logging splash screen initialization');
-//TODO:: need to sort out the splash screen, and ad consent
+
 export default function RootLayout() {
   const colorScheme = useColorScheme();
   
@@ -22,7 +22,7 @@ export default function RootLayout() {
     Abel: require('../assets/fonts/Abel.ttf'),
   });
 
-  useEffect(() => {
+  React.useEffect(() => {
     if (loaded) {
       // Hide the splash screen
       SplashScreen.hideAsync();
@@ -32,39 +32,30 @@ export default function RootLayout() {
   }, [loaded]);
 
   const checkAdsConsent = async () => {
-    const gdprApplies = await AdsConsent.getGdprApplies();
-    const purposeConsents = await AdsConsent.getPurposeConsents();
-    const hasConsentForPurposeOne = purposeConsents.startsWith('1');
 
-    if (!gdprApplies) {
-      console.log('GDPR APPLIES');
-      Alert.alert(
-        'Ads Consent',
-        'Do you consent to personalized ads?',
-        [
-          {
-            text: 'I Do Not Consent',
-            onPress: () => {
-              console.log('User did not consent to personalized ads');
-            },
-            style: 'cancel',
-          },
-          { text: 'I Consent',
-            onPress: () => {
-              console.log('User consented to personalized ads');
-            },
-          
-          },
-        ],
-        { cancelable: false }
-      );
-    }
+    const info = await AdsConsent.requestInfoUpdate();
+    console.log('Ads Consent Info:', info);
+    // Alert.alert(
+    //   'Ads Consent',
+    //   'Do you consent to personalized ads?',
+    //   [
+    //     {
+    //       text: 'I Do Not Consent',
+    //       onPress: () => {
+    //         console.log('User did not consent to personalized ads');
+    //       },
+    //       style: 'cancel',
+    //     },
+    //     { text: 'I Consent',
+    //       onPress: () => {
+    //         console.log('User consented to personalized ads');
+    //       },
+        
+    //     },
+    //   ],
+    //   { cancelable: false }
+    // );
   };
-
-  if (!loaded) {
-    return null;
-  }
-
 
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>

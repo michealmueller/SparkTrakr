@@ -13,15 +13,15 @@ interface MilageState {
   removeMilage: (id: number) => void;
   clearMilages: () => void;
   updateMilage: (updatedMilage: MilageModel) => void;
-  loadMilages: () => void;
+  loadMilages: () => void; // Corrected signature
 }
 
 /**
  * Default mileage entries.
  */
 const defaultMilages: MilageModel[] = [
-  { id: 1, date: '2023-01-01', startMilage: 0, endMilage: 100, vehicleId: 1, fuelEfficiency: 25 },
-  { id: 2, date: '2023-01-02', startMilage: 150, endMilage: 200, vehicleId: 2, fuelEfficiency: 20 },
+  { id: 0, date: '2023-01-01', distance: 100, startMilage: 0, endMilage: 100 },
+  { id: 1, date: '2023-01-02', distance: 50, startMilage: 150, endMilage: 200 },
 ];
 
 /**
@@ -30,30 +30,30 @@ const defaultMilages: MilageModel[] = [
 const useMilageStore = create<MilageState>()(
   persist(
     (set) => ({
-      milages: [],
+      milages: defaultMilages, // Initialize with default mileage entries
       /**
        * Adds a new mileage entry to the store.
        * @param milage - The mileage entry to add.
        */
       addMilage: (milage: MilageModel) => set((state) => ({ milages: [...state.milages, milage] })),
-      
+
       /**
        * Sets the entire list of mileage entries in the store.
        * @param milages - The list of mileage entries to set.
        */
       setMilages: (milages: MilageModel[]) => set({ milages }),
-      
+
       /**
        * Removes a mileage entry from the store by its ID.
        * @param id - The ID of the mileage entry to remove.
        */
       removeMilage: (id: number) => set((state) => ({ milages: state.milages.filter((milage: MilageModel) => milage.id !== id) })),
-      
+
       /**
        * Clears all mileage entries from the store.
        */
       clearMilages: () => set({ milages: [] }),
-      
+
       /**
        * Updates an existing mileage entry in the store.
        * @param updatedMilage - The updated mileage entry.
@@ -63,7 +63,7 @@ const useMilageStore = create<MilageState>()(
           milage.id === updatedMilage.id ? updatedMilage : milage
         ),
       })),
-      
+
       /**
        * Loads mileage data from storage or an API.
        */
@@ -71,6 +71,7 @@ const useMilageStore = create<MilageState>()(
         console.log('Loading milage data...');
         try {
           const milages = await AsyncStorage.getItem('milages');
+          console.log('Loaded milages from AsyncStorage:', milages);
           if (milages) {
             set({ milages: JSON.parse(milages) });
           }

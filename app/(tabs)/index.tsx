@@ -1,19 +1,17 @@
-import { Image, StyleSheet, Platform } from 'react-native';
+import { Image, StyleSheet, View } from 'react-native';
 
-import { HelloWave } from '@/components/HelloWave';
 import ParallaxScrollView from '@/components/ParallaxScrollView';
 import { ThemedText } from '@/components/ThemedText';
 import { ThemedView } from '@/components/ThemedView';
 
 import { useColorScheme } from '@/hooks/useColorScheme';
-import MilageScreen from '@/app/Milage';
 import AddMilageForm from '../Milage/forms/addMilageForm';
-
+import BannerAdComponent from '@/components/ui/BannerAdComponent';
 
 export default function HomeScreen() {
   const colorLogo = require('@/assets/images/sparktrakr/logo-color_nopadding.png');
   const colorScheme = useColorScheme();
-  
+
   return (
     <ParallaxScrollView
       headerBackgroundColor={{ light: '#853538', dark: '#853538' }}
@@ -25,13 +23,14 @@ export default function HomeScreen() {
         />
       }>
       <ThemedView style={styles.containerTop}>
-        <MilageScreen />
+        <ThemedText style={styles.title}>Add Milage</ThemedText>
+        <ThemedText style={styles.subtitle}>Welcome to SparkTrakr!</ThemedText>
+        <View style={styles.adContainer}>
+          <BannerAdComponent />
+        </View>
       </ThemedView>
       <ThemedView style={styles.containerBot}>
         <AddMilageForm />
-      </ThemedView>
-      <ThemedView>
-        {/* Additional content can be added here if needed */}
       </ThemedView>
     </ParallaxScrollView>
   );
@@ -39,12 +38,12 @@ export default function HomeScreen() {
 
 const styles = StyleSheet.create({
   containerTop: {
-    flexDirection: 'row',
+    flexDirection: 'column',
     alignItems: 'center',
     gap: 8,
   },
   containerBot: {
-    flexDirection: 'row',
+    flexDirection: 'column',
     alignItems: 'center',
     gap: 8,
   },
@@ -71,5 +70,26 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: '#000',
     textAlign: 'center',
+  },
+  title: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    marginBottom: 16,
+  },
+  subtitle: {
+      fontSize: 16,
+      marginBottom: 16,
+  },
+  adContainer: {
+    flexDirection: 'column',
+    justifyContent: 'center',
+    width: '100%',
+    marginTop: 16,
+  },
+  buttonContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    width: '100%',
+    marginTop: 16,
   },
 });
