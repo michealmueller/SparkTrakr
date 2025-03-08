@@ -7,11 +7,13 @@ import { ThemedView } from '@/components/ThemedView';
 import { useColorScheme } from '@/hooks/useColorScheme';
 import AddMilageForm from '../Milage/forms/addMilageForm';
 import BannerAdComponent from '@/components/ui/BannerAdComponent';
+import { useEffect } from 'react';
+import useMilageStore from '../Milage/store/MilageStore';
 
 export default function HomeScreen() {
   const colorLogo = require('@/assets/images/sparktrakr/logo-color_nopadding.png');
   const colorScheme = useColorScheme();
-
+  
   return (
     <ParallaxScrollView
       headerBackgroundColor={{ light: '#853538', dark: '#853538' }}

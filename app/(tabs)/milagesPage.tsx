@@ -6,30 +6,55 @@ import { ThemedText } from '@/components/ThemedText';
 import { ThemedView } from '@/components/ThemedView';
 import ParallaxScrollView from '@/components/ParallaxScrollView';
 
-import useMilageStore from '@/app/Milage/store/MilageStore';
-import Milage from '../Milage/Milages';
+import Milage from '../Milage/Milage';
+import useMilageStore from '../Milage/store/MilageStore';
+
+const MilageTable = ({ Milages }: { Milages: Milage[] }) => (
+  <DataTable>
+    <DataTable.Header>
+      <DataTable.Title>Date</DataTable.Title>
+      <DataTable.Title>Start Milage</DataTable.Title>
+      <DataTable.Title>End Milage</DataTable.Title>
+      <DataTable.Title>Distance</DataTable.Title>
+    </DataTable.Header>
+    {Milages.map((Milage) => (
+      <DataTable.Row key={Milage.id}>
+        <DataTable.Cell>{Milage.date}</DataTable.Cell>
+        <DataTable.Cell>{Milage.startMilage}</DataTable.Cell>
+        <DataTable.Cell>{Milage.endMilage}</DataTable.Cell>
+        <DataTable.Cell>{Milage.distance}</DataTable.Cell>
+      </DataTable.Row>
+    ))}
+  </DataTable>
+);
+
+const MilageStatistics = ({ Milages }: { Milages: Milage[] }) => (
+  <ThemedView style={styles.containerBot}>
+    <ThemedText type="defaultSemiBold">Total Milages: {Milages.length}</ThemedText>
+    {Milages.length > 0 && (
+      <ThemedText type="defaultSemiBold">
+        Average Distance: {Milages.reduce((acc, Milage) => acc + Milage.distance, 0) / Milages.length}
+      </ThemedText>
+    )}
+  </ThemedView>
+);
 
 export default function MilagesPage() {
   const colorLogo = require('@/assets/images/sparktrakr/logo-color_nopadding.png');
-  const milages = Milage.getAllMilages();
-  const count = Milage.countMilages();
-  console.log('Milages count:', count);
+  const Milages = useMilageStore((state) => state.Milages);
+  const loadMilages = useMilageStore((state) => state.loadMilages);
 
   useEffect(() => {
-    // Load milages or handle necessary updates
-    console.log('Loading milages...');
-  }, []);
+    loadMilages();
+  }, [loadMilages]);
 
-  const renderMilageRow = (milage: Milage) => {
+  if (Milages.length === 0) {
     return (
-      <DataTable.Row key={milage.id}>
-        <DataTable.Cell>{milage.date}</DataTable.Cell>
-        <DataTable.Cell>{milage.startMilage}</DataTable.Cell>
-        <DataTable.Cell>{milage.endMilage}</DataTable.Cell>
-        <DataTable.Cell>{milage.endMilage - milage.startMilage}</DataTable.Cell>
-      </DataTable.Row>
+      <ThemedView style={styles.containerTop}>
+        <ThemedText>No Milages found</ThemedText>
+      </ThemedView>
     );
-  };
+  }
 
   return (
     <ParallaxScrollView
@@ -43,24 +68,13 @@ export default function MilagesPage() {
       }>
       <ThemedView style={styles.containerTop}>
         <ThemedText type="defaultSemiBold">Milages</ThemedText>
-        {count === 0 ? (
-          <ThemedText>No milages found</ThemedText>
+        {Milages.length === 0 ? (
+          <ThemedText>No Milages found</ThemedText>
         ) : (
-          <DataTable>
-            <DataTable.Header>
-              <DataTable.Title>Date</DataTable.Title>
-              <DataTable.Title>Start Milage</DataTable.Title>
-              <DataTable.Title>End Milage</DataTable.Title>
-              <DataTable.Title>Distance</DataTable.Title>
-            </DataTable.Header>
-            {milages.map(renderMilageRow)}
-          </DataTable>
+          <MilageTable Milages={Milages} />
         )}
       </ThemedView>
-      
-      <ThemedView style={styles.containerBot}>
-        
-      </ThemedView>
+      <MilageStatistics Milages={Milages} />
     </ParallaxScrollView>
   );
 }

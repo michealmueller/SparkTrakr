@@ -6,7 +6,6 @@ import { Picker } from '@react-native-picker/picker';
 import { ThemedText } from '@/components/ThemedText';
 import { ThemedView } from '@/components/ThemedView';
 import Milage from '../Milages';
-
 import useMilageStore from '../store/MilageStore';
 
 interface FormData {
@@ -17,12 +16,13 @@ interface FormData {
 
 const AddMilageForm: React.FC = () => {
   const { control, handleSubmit, formState: { errors } } = useForm<FormData>();
-  const milages = Milage.getAllMilages();
-  const count = Milage.countMilages();
+  const Milages = useMilageStore.getState().Milages;
+  const count = Milages.length;
+  console.log("addMilageForm, Milages Count", count);
   
   const handleAddMilage = (data: FormData) => {
     const newMilage: Milage = {
-      id: count > 0 ? milages[count - 1].id + 1 : 0,
+      id: count > 0 ? Milages[count - 1].id + 1 : 0,
       date: new Date().toISOString(),
       distance: data.endMilage - data.startMilage,
       startMilage: data.startMilage,
@@ -43,29 +43,6 @@ const AddMilageForm: React.FC = () => {
       <Controller
         control={control}
         name="startMilage"
-        defaultValue={0}
-        rules={{
-          required: true,
-          pattern: /^[0-9]*$/,
-          validate: value => value > 0
-        }}
-        render={({ field: { onChange, value } }) => (
-          <TextInput
-            style={styles.input}
-            onChangeText={onChange}
-            value={value.toString()}
-            keyboardType="numeric"
-          />
-        )}
-      />
-      {errors.startMilage && <ThemedText style={styles.error}>This field is required and should be a number</ThemedText>}
-
-      <ThemedText style={styles.label}>Ending Milage</ThemedText>
-      <ThemedText style={styles.labelsmall}>Odometer Value after returning to WM Parking Lot</ThemedText>
-      <Controller
-        control={control}
-        name="endMilage"
-        defaultValue={0}
         rules={{
           required: true,
           pattern: /^[0-9]*$/,
@@ -75,14 +52,39 @@ const AddMilageForm: React.FC = () => {
           <TextInput
             style={styles.input}
             onChangeText={onChange}
-            value={value.toString()}
             keyboardType="numeric"
+            placeholder="Enter starting Milage"
           />
         )}
       />
-      {errors.endMilage && <ThemedText style={styles.error}>{errors.endMilage.message}</ThemedText>}
+
+      <ThemedText style={styles.label}>Ending Milage</ThemedText>
+      <ThemedText style={styles.labelsmall}>Odometer Value after returning to WM Parking Lot</ThemedText>
+      <Controller
+        control={control}
+        name="endMilage"
+        rules={{
+          required: true,
+          pattern: /^[0-9]*$/,
+          validate: value => value > 0,
+        }}
+        render={({ field: { onChange, value } }) => (
+          <TextInput
+            style={styles.input}
+            onChangeText={onChange}
+            keyboardType="numeric"
+            placeholder="Enter ending Milage"
+          />
+        )}
+      />
 
       <Button title="Save" onPress={handleSubmit(onSubmit)} />
+      <ThemedView style={styles.error}>
+        <ThemedText>
+        {errors.startMilage && <ThemedText style={styles.error}>Start Milage field is required and should be a number</ThemedText>}
+        {errors.endMilage && <ThemedText style={styles.error}>{errors.endMilage.message}</ThemedText>}
+        </ThemedText>
+      </ThemedView>
     </ThemedView>
   );
 };

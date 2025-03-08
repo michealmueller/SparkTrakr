@@ -1,25 +1,24 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
-import MilageModel from '@/app/Milage/models/MilageModel';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-
+import Milage from '@/app/Milage/Milages';
 /**
  * Interface representing the state and actions for the mileage store.
  */
 interface MilageState {
-  milages: MilageModel[];
-  addMilage: (milage: MilageModel) => void;
-  setMilages: (milages: MilageModel[]) => void;
+  Milages: Milage[];
+  addMilage: (Milage: Milage) => void;
+  setMilages: (Milages: Milage[]) => void;
   removeMilage: (id: number) => void;
   clearMilages: () => void;
-  updateMilage: (updatedMilage: MilageModel) => void;
+  updateMilage: (updatedMilage: Milage) => void;
   loadMilages: () => void; // Corrected signature
 }
 
 /**
  * Default mileage entries.
  */
-const defaultMilages: MilageModel[] = [
+const defaultMilages: Milage[] = [
   { id: 0, date: '2023-01-01', distance: 100, startMilage: 0, endMilage: 100 },
   { id: 1, date: '2023-01-02', distance: 50, startMilage: 150, endMilage: 200 },
 ];
@@ -30,37 +29,37 @@ const defaultMilages: MilageModel[] = [
 const useMilageStore = create<MilageState>()(
   persist(
     (set) => ({
-      milages: defaultMilages, // Initialize with default mileage entries
+      Milages: [...defaultMilages], // Initialize with default mileage entries
       /**
        * Adds a new mileage entry to the store.
-       * @param milage - The mileage entry to add.
+       * @param Milage - The mileage entry to add.
        */
-      addMilage: (milage: MilageModel) => set((state) => ({ milages: [...state.milages, milage] })),
+      addMilage: (Milage: Milage) => set((state) => ({ Milages: [...state.Milages, Milage] })),
 
       /**
        * Sets the entire list of mileage entries in the store.
-       * @param milages - The list of mileage entries to set.
+       * @param Milages - The list of mileage entries to set.
        */
-      setMilages: (milages: MilageModel[]) => set({ milages }),
+      setMilages: (Milages: Milage[]) => set({ Milages }),
 
       /**
        * Removes a mileage entry from the store by its ID.
        * @param id - The ID of the mileage entry to remove.
        */
-      removeMilage: (id: number) => set((state) => ({ milages: state.milages.filter((milage: MilageModel) => milage.id !== id) })),
+      removeMilage: (id: number) => set((state) => ({ Milages: state.Milages.filter((Milage: Milage) => Milage.id !== id) })),
 
       /**
        * Clears all mileage entries from the store.
        */
-      clearMilages: () => set({ milages: [] }),
+      clearMilages: () => set({ Milages: [] }),
 
       /**
        * Updates an existing mileage entry in the store.
        * @param updatedMilage - The updated mileage entry.
        */
-      updateMilage: (updatedMilage: MilageModel) => set((state) => ({
-        milages: state.milages.map((milage) =>
-          milage.id === updatedMilage.id ? updatedMilage : milage
+      updateMilage: (updatedMilage: Milage) => set((state) => ({
+        Milages: state.Milages.map((Milage) =>
+          Milage.id === updatedMilage.id ? updatedMilage : Milage
         ),
       })),
 
@@ -68,23 +67,22 @@ const useMilageStore = create<MilageState>()(
        * Loads mileage data from storage or an API.
        */
       loadMilages: async () => {
-        console.log('Loading milage data...');
+        console.log('Loading Milage data...');
         try {
-          const milages = await AsyncStorage.getItem('milages');
-          console.log('Loaded milages from AsyncStorage:', milages);
-          if (milages) {
-            set({ milages: JSON.parse(milages) });
+          const Milages = await AsyncStorage.getItem('Milages');
+          console.log('Loaded Milages from AsyncStorage:', Milages);
+          if (Milages) {
+            set({ Milages: JSON.parse(Milages) });
           }
         } catch (error) {
-          console.error('Error loading milages:', error);
+          console.error('Error loading Milages:', error);
         }
       },
     }),
     {
-      name: 'milage-storage', // unique name for the storage
+      name: 'Milages', // unique name for the storage
       storage: createJSONStorage(() => AsyncStorage), // use AsyncStorage for persistence
     }
   )
 );
-
 export default useMilageStore;

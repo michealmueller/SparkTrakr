@@ -1,7 +1,6 @@
-import VehicleModel from './models/VehicleModel';
 import useVehicleStore from './store/VehicleStore';
 
-class Vehicle implements VehicleModel {
+export default class Vehicle {
   id: number;
   name: string;
   mileage: number;
@@ -12,24 +11,20 @@ class Vehicle implements VehicleModel {
     this.mileage = mileage;
   }
 
-  static getAllVehicles(): VehicleModel[] {
+  static getAllVehicles(): Vehicle[] {
     const { vehicles } = useVehicleStore.getState();
     return vehicles;
   }
 
-  static getVehicleById(id: number): VehicleModel | undefined {
+
+  static getVehicleById(id: number): Vehicle | undefined {
     const { vehicles } = useVehicleStore.getState();
-    return vehicles.find((vehicle: VehicleModel) => vehicle.id === id);
+    return vehicles.find((vehicle: Vehicle) => vehicle.id === id);
   }
 
-  static addVehicle(vehicle: VehicleModel): void {
+  static addVehicle(vehicle: Vehicle): void {
     const { addVehicle } = useVehicleStore.getState();
     addVehicle(vehicle);
-  }
-
-  static updateVehicle(updatedVehicle: VehicleModel): void {
-    const { updateVehicle } = useVehicleStore.getState();
-    updateVehicle(updatedVehicle);
   }
 
   static removeVehicle(id: number): void {
@@ -51,5 +46,3 @@ class Vehicle implements VehicleModel {
     return vehicles.length;
   }
 }
-
-export default Vehicle;
