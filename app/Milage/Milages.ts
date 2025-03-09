@@ -55,17 +55,7 @@ export default class Milage {
    */
   static getAllMilages(): Milage[] {
     const Milages = useMilageStore.getState().Milages;
-    console.log("Fetched Milages from store:", Milages);
-    return Milages;
-  }
-
-  /**
-   * Retrieves the current state of mileage entries.
-   * @returns An array of mileage entries.
-   */
-  static getMilagesState() {
-    const { Milages } = useMilageStore.getState();
-    console.log("Fetched Milages from store:", Milages);
+    console.log("Fetched All Milages from store:", Milages);
     return Milages;
   }
 

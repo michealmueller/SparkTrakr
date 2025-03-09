@@ -1,13 +1,16 @@
-import { StyleSheet, Image } from 'react-native';
+import { StyleSheet, Image, RefreshControl, ScrollView } from 'react-native';
 import React, { useEffect } from 'react';
 import { DataTable } from 'react-native-paper';
 
+import ParallaxScrollView from '@/components/ParallaxScrollView';
 import { ThemedText } from '@/components/ThemedText';
 import { ThemedView } from '@/components/ThemedView';
-import ParallaxScrollView from '@/components/ParallaxScrollView';
 
-import Milage from '../Milage/Milage';
+//const AnimatedCustomScrollView = Animated.createAnimatedComponent(CustomScrollView)
+
+import Milage from '../Milage/Milages';
 import useMilageStore from '../Milage/store/MilageStore';
+
 
 const MilageTable = ({ Milages }: { Milages: Milage[] }) => (
   <DataTable>
@@ -19,7 +22,7 @@ const MilageTable = ({ Milages }: { Milages: Milage[] }) => (
     </DataTable.Header>
     {Milages.map((Milage) => (
       <DataTable.Row key={Milage.id}>
-        <DataTable.Cell>{Milage.date}</DataTable.Cell>
+        <DataTable.Cell>{new Date(Milage.date).toLocaleDateString()}</DataTable.Cell>
         <DataTable.Cell>{Milage.startMilage}</DataTable.Cell>
         <DataTable.Cell>{Milage.endMilage}</DataTable.Cell>
         <DataTable.Cell>{Milage.distance}</DataTable.Cell>
@@ -41,20 +44,7 @@ const MilageStatistics = ({ Milages }: { Milages: Milage[] }) => (
 
 export default function MilagesPage() {
   const colorLogo = require('@/assets/images/sparktrakr/logo-color_nopadding.png');
-  const Milages = useMilageStore((state) => state.Milages);
-  const loadMilages = useMilageStore((state) => state.loadMilages);
-
-  useEffect(() => {
-    loadMilages();
-  }, [loadMilages]);
-
-  if (Milages.length === 0) {
-    return (
-      <ThemedView style={styles.containerTop}>
-        <ThemedText>No Milages found</ThemedText>
-      </ThemedView>
-    );
-  }
+  const milages = Milage.getAllMilages();
 
   return (
     <ParallaxScrollView
@@ -65,16 +55,20 @@ export default function MilagesPage() {
           style={styles.logo}
           resizeMode="center"
         />
-      }>
+      }
+      >
+        
       <ThemedView style={styles.containerTop}>
-        <ThemedText type="defaultSemiBold">Milages</ThemedText>
-        {Milages.length === 0 ? (
-          <ThemedText>No Milages found</ThemedText>
-        ) : (
-          <MilageTable Milages={Milages} />
-        )}
+        
+          <ThemedText type="defaultSemiBold">Milages</ThemedText>
+          {!Array.isArray(milages) ? (
+            <ThemedText>No Milages found</ThemedText>
+          ) : (
+            <MilageTable Milages={[...milages]} />
+          )}
+        
       </ThemedView>
-      <MilageStatistics Milages={Milages} />
+      <MilageStatistics Milages={milages} />
     </ParallaxScrollView>
   );
 }

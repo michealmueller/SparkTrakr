@@ -45,17 +45,17 @@ const styles = StyleSheet.create({
   containerTop: {
     flexDirection: 'column',
     alignItems: 'center',
-    gap: 8,
+    gap: 2,
   },
   containerBot: {
     flexDirection: 'column',
     alignItems: 'center',
-    gap: 8,
+    gap: 2,
   },
   logo: {
-    padding: 16,
-    width: 275,
-    height: 275,
+    padding: 2,
+    width: 200,
+    height: 200,
     alignSelf: 'center',
   },
   additionalContent: {
@@ -67,7 +67,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   footer: {
-    padding: 20,
+    padding: 15,
     alignItems: 'center',
   },
   footerText: {
@@ -78,22 +78,22 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 24,
     fontWeight: 'bold',
-    marginBottom: 16,
+    marginBottom: 4,
   },
   subtitle: {
       fontSize: 16,
-      marginBottom: 16,
+      marginBottom: 4,
   },
   adContainer: {
     flexDirection: 'column',
     justifyContent: 'center',
     width: '100%',
-    marginTop: 16,
+    marginTop: 4,
   },
   buttonContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     width: '100%',
-    marginTop: 16,
+    marginTop: 4,
   },
 });

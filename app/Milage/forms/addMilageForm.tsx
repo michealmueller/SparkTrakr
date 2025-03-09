@@ -94,12 +94,12 @@ const AddMilageForm: React.FC = () => {
 
 const styles = StyleSheet.create({
   container: {
-    padding: 16,
+    padding: 2,
     width: '100%',
   },
   label: {
-    fontSize: 16,
-    marginBottom: 8,
+    fontSize: 14,
+    marginBottom: 4,
   },
   labelsmall: {
     fontSize: 10,
@@ -110,12 +110,12 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#ccc',
     padding: 8,
-    marginBottom: 16,
+    marginBottom: 4,
     borderRadius: 4,
   },
   error: {
     color: 'red',
-    marginBottom: 16,
+    marginBottom: 4,
   },
 });
 export default AddMilageForm;

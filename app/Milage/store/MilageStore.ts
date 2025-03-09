@@ -18,10 +18,7 @@ interface MilageState {
 /**
  * Default mileage entries.
  */
-const defaultMilages: Milage[] = [
-  { id: 0, date: '2023-01-01', distance: 100, startMilage: 0, endMilage: 100 },
-  { id: 1, date: '2023-01-02', distance: 50, startMilage: 150, endMilage: 200 },
-];
+const defaultMilages: Milage[] = [];
 
 /**
  * Zustand store for managing mileage data.
