@@ -1,4 +1,4 @@
-import { Image, StyleSheet, View } from 'react-native';
+import { Image, StyleSheet, View, FlatList } from 'react-native';
 
 import ParallaxScrollView from '@/components/ParallaxScrollView';
 import { ThemedText } from '@/components/ThemedText';
@@ -7,8 +7,7 @@ import { ThemedView } from '@/components/ThemedView';
 import { useColorScheme } from '@/hooks/useColorScheme';
 import AddMilageForm from '../Milage/forms/addMilageForm';
 import BannerAdComponent from '@/components/ui/BannerAdComponent';
-import { useEffect } from 'react';
-import useMilageStore from '../Milage/store/MilageStore';
+import FeatureList from '@/components/ui/FeatureList';
 
 export default function HomeScreen() {
   const colorLogo = require('@/assets/images/sparktrakr/logo-color_nopadding.png');
@@ -27,6 +26,10 @@ export default function HomeScreen() {
       <ThemedView style={styles.containerTop}>
         <ThemedText style={styles.title}>Add Milage</ThemedText>
         <ThemedText style={styles.subtitle}>Welcome to SparkTrakr!</ThemedText>
+        <ThemedText style={styles.additionalText}>
+        Future Features:
+        </ThemedText>
+        <FeatureList />
         <View style={styles.adContainer}>
           <BannerAdComponent />
         </View>
@@ -56,8 +59,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
   },
   additionalContent: {
-    padding: 10,
-
+    padding: 6,
   },
   additionalText: {
     fontSize: 16,

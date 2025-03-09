@@ -33,7 +33,11 @@ export default function RootLayout() {
 
   const checkAdsConsent = async () => {
 
-    const info = await AdsConsent.requestInfoUpdate();
+    const info = await AdsConsent.gatherConsent({
+      tagForUnderAgeOfConsent: false,
+      testDeviceIdentifiers: ['EMULATOR'],
+    });
+    
     console.log('Ads Consent Info:', info);
     // Alert.alert(
     //   'Ads Consent',

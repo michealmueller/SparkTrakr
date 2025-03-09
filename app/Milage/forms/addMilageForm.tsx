@@ -27,6 +27,9 @@ const AddMilageForm: React.FC = () => {
       distance: data.endMilage - data.startMilage,
       startMilage: data.startMilage,
       endMilage: data.endMilage,
+      componentDidUpdate: function (): void {
+        throw new Error('Function not implemented.');
+      }
     };
     Milage.addMilage(newMilage);
   };
